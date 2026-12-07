@@ -1,23 +1,12 @@
-import { Afluem, APIError } from "afluem";
+import { Afluem } from "afluem";
 
 const afluem = new Afluem();
 
-try {
-  const result = await afluem.emails.send(
-    {
-      from: "Acme <billing@example.com>",
-      to: ["ana@example.com", "bia@example.com"],
-      subject: "Your invoice",
-      html: "<p>Thanks for your order.</p>",
-      text: "Thanks for your order.",
-    },
-    { idempotencyKey: "invoice-1042" },
-  );
-  console.log(result.data, result.suppressed, result.lastResponse.replayed);
-} catch (error) {
-  if (error instanceof APIError && error.code === "rate_limited") {
-    console.error(`hourly limit reached; retry in ${error.retryAfter} seconds`);
-  } else {
-    throw error;
-  }
-}
+const { data } = await afluem.emails.send({
+  from: "Acme <onboarding@example.com>",
+  to: ["ana@example.com"],
+  subject: "Hello from Afluem",
+  html: "<p>It works.</p>",
+});
+
+console.log(data[0]?.id);

@@ -1,8 +1,6 @@
 # Contributing
 
-Thanks for helping build the Afluem SDK for TypeScript and Node.js.
-
-## Set up
+## Setup
 
 ```sh
 mise install
@@ -10,39 +8,23 @@ just setup
 just check
 ```
 
-`mise install` pins Node, pnpm and the tools; `just --list` describes
-every recipe. [AGENTS.md](../AGENTS.md) holds the rules of the code.
+`mise install` installs the pinned toolchain. `just --list` describes every recipe, and `just check-ci` runs what CI runs.
 
-## Before you open a pull request
+## Changes
 
-- For a new feature, open an issue first so the design can be agreed. The
-  SDK follows the Afluem API contract: an operation enters it when
-  `api/openapi.yaml` in the Afluem repository gives API keys access to it.
-- One change per pull request, with tests that fail without it.
-- Run `just check-ci`; CI runs the same recipe, plus the smoke tests on
-  each supported Node.js version.
-- Update the README in the same pull request when behavior changes.
+- Open an issue first for a new feature. The SDK covers the operations that `api/openapi.yaml` in [afluem/afluem](https://github.com/afluem/afluem) gives API keys, and follows Afluem's [SDK conventions](https://github.com/afluem/afluem/blob/main/docs/sdk-conventions.md).
+- One change per pull request, with a test that fails without it.
+- `just check` exits 0 before you open the pull request.
+- Update the README in the same pull request when public behavior changes.
 
-## Pull request titles
+## Commit style
 
-Pull requests are squash-merged, so the title becomes the commit on `main`
-and decides the next version:
+Pull requests are squash-merged, so the title becomes the commit on `main` and decides the next release. Write it as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), such as `fix: keep retry-after on a 503`; `just title-check "<title>"` runs the CI check.
 
-- `feat: ...` raises the minor version, `fix: ...` and `perf: ...` the
-  patch version, and `!` after the type marks a breaking change;
+- `feat` raises the minor version, `fix` and `perf` the patch version.
+- `!` after the type marks a breaking change, with a `BREAKING CHANGE:` footer that says how to migrate; before 1.0 it raises the minor version.
 - `docs`, `build`, `ci`, `chore`, `refactor` and `test` release nothing.
 
-## License of contributions
+release-please keeps the release pull request; merging it tags the version, and `.github/workflows/release.yml` publishes it.
 
-Contributions are accepted under Apache-2.0, as section 5 of the license
-describes.
-
-## Releases
-
-release-please keeps a release pull request with the next version and its
-changelog. It runs with a token of the release GitHub App
-(`RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` secrets). Merging it
-tags the version and creates the GitHub release; `release.yml` then runs
-`just check-ci` on the tag and publishes the package to npm with
-provenance, using the `NPM_TOKEN` secret of the `release` environment.
-Without that secret the job warns and skips the publish.
+Contributions are accepted under Apache-2.0, as section 5 of the license describes. Coding agents read [AGENTS.md](../AGENTS.md).
