@@ -1,6 +1,6 @@
 {
   "name": "afluem",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The official TypeScript and Node.js SDK for the Afluem email API",
   "license": "Apache-2.0",
   "repository": {
